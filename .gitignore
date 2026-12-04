@@ -22,3 +22,5 @@ Thumbs.db
 /.rbenv/
 /.swiftenv/
 /Library/
+.claude
+.codex
