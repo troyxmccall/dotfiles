@@ -81,9 +81,9 @@ if [ -e wp-config.php ]; then
   echo "" >> autoupdate.log
 
   if [ -z ${DOCKER_MACHINE_IP+x} ]; then
-    docker run -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp core update" >> autoupdate.log
+    docker run -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp core update --no-color" >> autoupdate.log
   else
-    docker run --add-host="host.docker.internal:${DOCKER_MACHINE_IP}" -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp core update" >> autoupdate.log
+    docker run --add-host="host.docker.internal:${DOCKER_MACHINE_IP}" -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp core update --no-color" >> autoupdate.log
   fi
 
   echo "\`\`\`" >> autoupdate.log
@@ -92,9 +92,9 @@ if [ -e wp-config.php ]; then
   echo "" >> autoupdate.log
 
   if [ -z ${DOCKER_MACHINE_IP+x} ]; then
-    docker run -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp plugin update --all" >> autoupdate.log
+    docker run -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp plugin update --all --include-vcs --no-color" >> autoupdate.log
   else
-    docker run --add-host="host.docker.internal:${DOCKER_MACHINE_IP}" -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp plugin update --all" >> autoupdate.log
+    docker run --add-host="host.docker.internal:${DOCKER_MACHINE_IP}" -v "$(pwd)":/var/www/html -i -t ${DOCKER_IMAGE} /bin/bash -c "wp plugin update --all --include-vcs --no-color" >> autoupdate.log
   fi
 
   update_downloaded_plugin gravityforms 'gravityforms_*.zip' || exit 1
